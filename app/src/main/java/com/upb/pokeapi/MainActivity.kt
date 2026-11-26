@@ -13,7 +13,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.upb.pokeapi.ui.detalle.DetallePokemonScreen
+import com.upb.pokeapi.ui.directorio.DirectorioScreen
 import com.upb.pokeapi.ui.list.ListaPokemonScreen
+import com.upb.pokeapi.ui.publicar.PublicarScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,8 +29,8 @@ class MainActivity : ComponentActivity() {
                         composable("lista") {
                             ListaPokemonScreen(
                                 onPokemonClick = { nombre -> navController.navigate("detalle/$nombre") },
-                                onIrPublicar = {},
-                                onIrDirectorio = {}
+                                onIrPublicar = { navController.navigate("publicar") },
+                                onIrDirectorio = { navController.navigate("directorio") }
                             )
                         }
                         composable(
@@ -37,6 +39,12 @@ class MainActivity : ComponentActivity() {
                         ) { entrada ->
                             val nombre = entrada.arguments?.getString("nombre") ?: ""
                             DetallePokemonScreen(nombre = nombre, onVolver = { navController.popBackStack() })
+                        }
+                        composable("publicar") {
+                            PublicarScreen(onVolver = { navController.popBackStack() })
+                        }
+                        composable("directorio") {
+                            DirectorioScreen(onVolver = { navController.popBackStack() })
                         }
                     }
                 }
